@@ -1,223 +1,245 @@
-# FasalGuard - Agricultural Monitoring System
+# FasalGuard - Crop Prediction & Climate Analysis System
 
-FasalGuard is a full-stack agricultural monitoring and advisory platform with a React frontend, Node/Express API, and a Python ML microservice for prediction workflows.
+A comprehensive AI-powered agricultural platform for crop prediction, weather analysis, and historical climate trends visualization. This project aims to bridge the gap between advanced deep learning technologies and practical farming.
+
+## Table of Contents
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Prerequisites](#prerequisites)
+- [Installation & Setup](#installation--setup)
+- [Running the Project](#running-the-project)
+- [Project Structure](#project-structure)
+- [Environment Variables](#environment-variables)
+- [Troubleshooting](#troubleshooting)
+
+---
 
 ## Features
 
-- ✅ User registration and login
-- ✅ JWT-based authentication and protected routes
-- ✅ Password hashing with bcrypt
-- ✅ MongoDB integration via Mongoose
-- ✅ User dashboard and profile management
-- ✅ Weather insights and visualization pages
-- ✅ Crop recommendation and prediction flows
-- ✅ Crop comparison matrix
-- ✅ Soil analysis insights
-- ✅ Satellite analysis workflows
-- ✅ Actionable recommendations for farmers
-- ✅ Farmer history view and reports
-- ✅ Voice assistant for farmer-friendly guidance
-- ✅ Form validation and structured error handling
-- ✅ Modular backend controllers and routes
-- ✅ Optional ML microservice for model-based forecasts
+### Core Modules
 
-## Project Structure
+**1. AI Crop & Climate Prediction Module**
+- ML-powered predictions using LSTM & GRU models.
+- Analyzes past climate trends (2013-2023) alongside live weather data.
+- Provides highly accurate crop yield predictions to help farmers mitigate environmental risks.
 
-```
-fasal-guard/
-├── src/                    # React Frontend
-│   ├── App.js             # Main App Component
-│   ├── FasalGuardAuth.js  # Authentication Component
-│   ├── Dashboard.js       # User Dashboard
-│   └── ...
-├── backend/               # Node.js Backend
-│   ├── controllers/       # Route Controllers
-│   ├── middleware/        # Authentication Middleware
-│   ├── models/           # Database Models
-│   ├── routes/           # API Routes
-│   ├── server.js         # Express Server
-│   └── package.json      # Backend Dependencies
-│   ├── ml_service/        # Python ML microservice (Flask)
-│   └── ml_models/         # Trained model files
-└── package.json          # Frontend Dependencies
-```
+**2. Comprehensive Soil Analysis Module**
+- A dedicated interface for evaluating critical soil metrics: field pH, Nitrogen, Phosphorus, and Potassium (NPK).
+- Processes metrics to recommend tailored fertilizer usage and ideal crop selections.
+- Ensures sustainable, long-term soil health.
+
+**3. Live Satellite Imagery & Actionable Intelligence**
+- Farmers can pin live coordinates to fetch real-time satellite imagery of their specific fields.
+- Processes geospatial data using powerful ML models, including XGBoost.
+- Generates precise irrigation plans and overall crop health assessments.
+
+**4. Weather Integration**
+- Real-time data from OpenWeatherMap API covering 6 Pakistani cities (Lahore, Multan, Faisalabad, Bahawalpur, Gujrat, Sargodha).
+- 7-day forecast including temperature, humidity, wind speed, and rainfall.
+
+**5. Multilingual Voice Assistant**
+- Integrated an intelligent voice assistant designed for true accessibility.
+- Capable of reading complex analytical reports aloud in various local languages so farmers can easily understand the data without needing technical literacy.
+
+**6. Actionable Recommendations**
+- The system translates raw data (from soil, climate, and satellites) into direct, actionable advice.
+- Provides optimized fertilizer usage advice, customized irrigation schedules, and alerts for mitigating environmental risks.
+
+**7. Management and Security**
+- **Admin Dashboard**: Centralized, secure hub for user management (approve/reject/delete), feedback tracking, and system analytics.
+- **Security Architecture**: Implemented strict JWT (JSON Web Tokens) and Google Auth to guarantee data privacy and secure authorization.
+- **Email Notifications**: Automated email system for user actions using Nodemailer.
+
+---
+
+## Tech Stack
+
+### Frontend
+- React 19.2.0
+- Framer Motion (Animations)
+- Lucide React (Icons)
+- React Router (Navigation)
+
+### Backend
+- Node.js & Express.js
+- MongoDB Atlas (Database)
+- JWT (Authentication)
+- Nodemailer (Email Service)
+- Axios (HTTP Requests)
+
+### Machine Learning
+- Python with Flask
+- TensorFlow/Keras (LSTM & GRU Models)
+- XGBoost
+- NumPy & Pandas
+- Scikit-learn
+
+---
 
 ## Prerequisites
 
-- Node.js (v14 or higher)
-- MongoDB (local installation or MongoDB Atlas)
-- npm or yarn
+Before you begin, ensure you have the following installed:
+1. Node.js (v16 or higher)
+2. Python (v3.8 or higher)
+3. Git
+4. MongoDB Atlas Account
+5. OpenWeather API Key
+
+---
 
 ## Installation & Setup
 
-### 1. Install Frontend Dependencies
+### Step 1: Clone the Repository
+```bash
+git clone https://github.com/hammadshabbir10/FASALGUARD.git
+cd FASALGUARD
+```
 
+### Step 2: Install Frontend Dependencies
 ```bash
 npm install
 ```
 
-### 2. Install Backend Dependencies
-
+### Step 3: Install Backend Dependencies
 ```bash
 cd backend
 npm install
 ```
 
-### 3. Database Setup
-
-**Option A: MongoDB Atlas (Recommended - Cloud Database)**
-1. Go to [MongoDB Atlas](https://www.mongodb.com/atlas) in Chrome
-2. Create a free account and cluster
-3. Follow the detailed guide: [MONGODB_ATLAS_SETUP.md](MONGODB_ATLAS_SETUP.md)
-4. Or use the setup helper: `node setup-atlas.js`
-
-**Option B: Local MongoDB**
+### Step 4: Set Up Python ML Service
 ```bash
-# Install MongoDB locally and start service
-mongod
+cd backend/ml_service
+pip install -r requirements.txt
 ```
 
-### 4. Environment Configuration
-
-**For MongoDB Atlas (Recommended):**
+### Step 5: Configure Environment Variables
+Create a `config.env` file in the `backend` folder:
 ```env
-PORT=5000
+# MongoDB Connection
 MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/fasalguard?retryWrites=true&w=majority
-JWT_SECRET=your-super-secret-jwt-key-change-this-in-production
-JWT_EXPIRE=7d
-NODE_ENV=development
-```
 
-**For Local MongoDB:**
-```env
+# JWT Secret
+JWT_SECRET=your_super_secret_jwt_key_here
+
+# Email Configuration (Gmail)
+EMAIL_HOST=smtp.gmail.com
+EMAIL_PORT=587
+EMAIL_USER=your-email@gmail.com
+EMAIL_PASS=your-app-specific-password
+
+# OpenWeather API
+OPENWEATHER_API_KEY=your_openweather_api_key_here
+
+# Server Configuration
 PORT=5000
-MONGODB_URI=mongodb://localhost:27017/fasalguard
-JWT_SECRET=your-super-secret-jwt-key-change-this-in-production
-JWT_EXPIRE=7d
 NODE_ENV=development
+
+# Frontend URL
+FRONTEND_URL=http://localhost:3000
 ```
 
-### 5. Start the Application
+### Step 6: Set Up MongoDB Atlas
+1. Go to MongoDB Atlas and create a new cluster.
+2. Create a database user.
+3. Whitelist your IP address.
+4. Get your connection string and add it to `MONGODB_URI` in `config.env`.
 
-**Terminal 1 - Backend Server:**
-```bash
-cd backend
-npm run dev
-```
+---
 
-**Terminal 2 - Frontend:**
+## Running the Project
+
+### Option 1: Run Everything Separately
+
+**Terminal 1 - Frontend:**
 ```bash
 npm start
 ```
 
-The application will be available at:
-- Frontend: http://localhost:3000
-- Backend API: http://localhost:5000
+**Terminal 2 - Backend:**
+```bash
+cd backend
+node server.js
+```
 
-### 6. Optional: Start the ML Microservice
-
+**Terminal 3 - Python ML Service:**
 ```bash
 cd backend/ml_service
-python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
 python app.py
 ```
 
-## API Endpoints
-
-### Authentication Routes
-
-| Method | Endpoint | Description | Access |
-|--------|----------|-------------|---------|
-| POST | `/api/auth/register` | Register new user | Public |
-| POST | `/api/auth/login` | Login user | Public |
-| GET | `/api/auth/me` | Get current user | Private |
-| PUT | `/api/auth/profile` | Update user profile | Private |
-| POST | `/api/auth/logout` | Logout user | Private |
-
-### Example API Usage
-
-**Register User:**
+### Option 2: Use Batch Scripts (Windows)
 ```bash
-curl -X POST http://localhost:5000/api/auth/register \
-  -H "Content-Type: application/json" \
-  -d '{
-    "name": "John Doe",
-    "email": "john@example.com",
-    "password": "password123"
-  }'
+start-dev.bat
 ```
 
-**Login User:**
-```bash
-curl -X POST http://localhost:5000/api/auth/login \
-  -H "Content-Type: application/json" \
-  -d '{
-    "email": "john@example.com",
-    "password": "password123"
-  }'
+---
+
+## Project Structure
+
+```
+FasalGuard/
+├── public/                      # Static files
+├── src/                         # React frontend
+│   ├── HomePage.js             # Landing page
+│   ├── CropPredictionPage.js   # Main prediction interface
+│   ├── PastTrends.js           # Historical data visualization
+│   ├── PredictionResults.js    # Results display
+│   ├── AdminDashboard.js       # Admin panel
+│   ├── FasalGuardAuth.js       # Authentication
+│   └── App.js                  # Main app component
+├── backend/
+│   ├── server.js               # Express server entry point
+│   ├── config.env              # Environment variables
+│   ├── controllers/            # Request handlers
+│   ├── models/                 # MongoDB schemas
+│   ├── routes/                 # API routes
+│   ├── middleware/             # Custom middleware
+│   ├── ml_models/              # Trained ML models (.h5 files)
+│   └── ml_service/             # Python Flask service
+│       ├── app.py
+│       ├── model_predictor.py
+│       └── requirements.txt
+├── package.json
+└── README.md
 ```
 
-## Usage
+---
 
-1. **Registration**: Create a new account with name, email, and password
-2. **Login**: Sign in with your email and password
-3. **Dashboard**: Access your personalized dashboard after login
-4. **Logout**: Sign out from your account
+## Troubleshooting
 
-## Security Features
+### 1. MongoDB Connection Failed
+Check your MongoDB Atlas credentials, verify IP whitelist settings, and ensure the connection string format is correct.
 
-- Password hashing with bcrypt
-- JWT token authentication
-- Input validation and sanitization
-- CORS protection
-- Error handling without sensitive data exposure
+### 2. Port Already in Use
+If port 5000 is in use, change the port in `config.env` to 5001 or kill the running process.
 
-## Development
+### 3. ML Service Not Starting
+Ensure all Python dependencies are installed. Run `pip install tensorflow numpy pandas flask xgboost` in the ml_service directory.
 
-### Backend Development
+### 4. Email Not Sending
+Use an App-specific password for Gmail, not your regular password.
+
+---
+
+## Creating Admin Account
+
+After setting up MongoDB, create an admin account:
 ```bash
-cd backend
-npm run dev  # Uses nodemon for auto-restart
+cd backend/scripts
+node createAdminUser.js
 ```
+Follow the prompts to set admin credentials.
 
-### Frontend Development
-```bash
-npm start  # Starts React development server
-```
-
-## Production Deployment
-
-1. Update environment variables for production
-2. Build the frontend: `npm run build`
-3. Set up MongoDB Atlas for production database
-4. Deploy backend to your preferred hosting service
-5. Configure CORS for your production domain
-
-## Technologies Used
-
-**Frontend:**
-- React 19
-- Lucide React (Icons)
-- CSS-in-JS (Inline Styles)
-
-**Backend:**
-- Node.js
-- Express.js
-- MongoDB with Mongoose
-- JWT (jsonwebtoken)
-- bcryptjs
-- express-validator
+---
 
 ## Contributing
-
 1. Fork the repository
 2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a pull request
+3. Commit your changes
+4. Push to the branch
+5. Open a Pull Request
+
+---
 
 ## License
-
-MIT License - see LICENSE file for details
+This project is licensed under the MIT License - see the LICENSE file for details.
